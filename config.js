@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
   checkoutUrl: "https://pay.hotmart.com/M96069435G",
   priceCash: "US$ 5.99",
   priceOriginal: "US$ 19.90",
-  authorName: "Mr. Estoico",
+  authorName: "El Señor Estoico",
   youtubeUrl: "https://www.youtube.com/@mrestoico",
   // OPCIONAL: Si grabas un video corto de presentación (YouTube/Vimeo embed URL),
   // pégalo aquí (ej: "https://www.youtube.com/embed/TU_VIDEO_ID") y el reproductor dorado aparece en el Hero automáticamente:

@@ -1,6 +1,6 @@
 # Manual del Estoicismo Para Una Vida Moderna — Página de Ventas (Español)
 
-Página de vendas editorial, ultraleve e *mobile-first* do e-book **Manual del Estoicismo Para Una Vida Moderna** (Mr. Estoico), versão em espanhol baseada exatamente no layout da página em português e pronta para hospedagem **100% gratuita no GitHub + Vercel**.
+Página de vendas editorial, ultraleve e *mobile-first* do e-book **Manual del Estoicismo Para Una Vida Moderna** (El Señor Estoico), versão em espanhol baseada exatamente no layout da página em português e pronta para hospedagem **100% gratuita no GitHub + Vercel**.
 
 ## Como editar configurações rápidas
 Abra o arquivo `config.js` para alterar em segundos (sem precisar compilar nada):
