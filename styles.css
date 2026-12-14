@@ -1,0 +1,2095 @@
+/* ==========================================================================
+   Manual Estoicismo Para Uma Vida Moderna — Greco-Roman Obsidian & Forged Gold
+   Typography: Cinzel (monumental forged metallic gold) + DM Sans / Inter
+   ========================================================================== */
+
+@property --orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --bg-deep: #050505;
+  --bg-obsidian: #080808;
+  --bg-card-top: #141414;
+  --bg-card-bottom: #090909;
+  --bronze-band: #5b3e20;
+  --bronze-band-dark: #432c15;
+
+  --gold-light: #fae8ab;
+  --gold-primary: #eed88d;
+  --gold-mid: #d8b458;
+  --gold-deep: #b88b37;
+  --gold-metal: linear-gradient(180deg, #fff5cf 0%, #f3d98f 34%, #c99a43 60%, #e9c977 80%, #fbe6a6 100%);
+  --gold-cta: linear-gradient(90deg, #e5c670 0%, #fae8ab 52%, #dfb95c 100%);
+
+  --parchment-bg: #e8decb;
+  --parchment-open: #d7bd8c;
+  --parchment-ink: #17130c;
+
+  --green-badge: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
+  --green-accent: #34d399;
+  --red-accent: #f87171;
+
+  --text-main: #f3f1ec;
+  --text-muted: #c8c4bc;
+  --text-soft: #8e8a82;
+
+  --border-gold: rgba(216, 180, 88, 0.3);
+  --border-gold-strong: rgba(238, 216, 141, 0.56);
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-impact: "Inter", "DM Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  background: var(--bg-deep);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 50% 0%, #1a140b 0%, #070707 46%, #040404 100%);
+  line-height: 1.58;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle cinematic film grain across the obsidian viewport */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Fixed 2px Forged Gold Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  z-index: 100;
+  background: linear-gradient(90deg, #b88b37, #fff3c9, #eed88d);
+  box-shadow: 0 0 12px rgba(238, 216, 141, 0.7);
+  transition: width 0.08s linear;
+}
+
+/* Disciplined Editorial Containment */
+.shell {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.shell-tight {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Metallic Forged Gold Typography — 100% iOS Safari & Mobile WebKit Safe */
+.gold-metal {
+  color: #f3d98f;
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(238, 216, 141, 0.22));
+}
+
+/* On Hero H1, apply metallic gold directly on each animated span so iOS Safari never drops text */
+.hero-h1.gold-metal {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+}
+
+.hero-h1.gold-metal span {
+  display: block;
+  color: #f3d98f;
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(238, 216, 141, 0.24));
+}
+
+/* Ambient Drifting Golden Dust Motes / Temple Embers Canvas */
+.ambient-embers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0.82;
+}
+
+/* ==========================================================================
+   CINEMATIC HERO ENTRANCE, LIVING STATUES & AMBIENT GOLDEN LIGHT
+   ========================================================================== */
+@keyframes heroStatueReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: brightness(0.22);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes cinematicZoomFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleFadeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.98) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Continuous subtle living motion for classical sculptures */
+@keyframes statueBreathe {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0px, 0);
+    filter: brightness(1) contrast(1);
+  }
+  50% {
+    transform: scale(1.032) translate3d(0, -4px, 0);
+    filter: brightness(1.09) contrast(1.03);
+  }
+}
+
+/* Living diagonal volumetric sunlight / torchlight sweep over statues */
+@keyframes templeLightSweep {
+  0%, 100% {
+    opacity: 0.24;
+    transform: translate3d(-12%, -4%, 0) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(14%, 4%, 0) rotate(-10deg);
+  }
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes subtleAmbientFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.018); }
+}
+
+.hero-brand-bar {
+  animation: gentleFadeZoom 1.5s ease-out 0.1s both;
+}
+
+.hero-artwork-wrap {
+  animation: heroStatueReveal 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  will-change: transform, opacity;
+}
+
+/* Living golden light glow & sweeping beam on Hero statue */
+.hero-artwork-wrap::before,
+.pain-bust-wrap::before,
+.titans-visual::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle at 58% 36%, rgba(250, 232, 171, 0.22) 0%, rgba(201, 154, 67, 0.08) 38%, transparent 66%);
+  mix-blend-mode: screen;
+  animation: auraPulse 7.5s ease-in-out infinite;
+}
+
+.hero-artwork-wrap::after,
+.titans-visual::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 65%;
+  height: 160%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 244, 204, 0.16) 50%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: templeLightSweep 9.5s ease-in-out infinite;
+}
+
+.hero-artwork-wrap img {
+  animation: statueBreathe 12s ease-in-out 1.3s infinite;
+  will-change: transform, filter;
+}
+
+.pain-bust-wrap {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.pain-bust-wrap.is-revealed img,
+.titans-visual.is-revealed img {
+  animation: statueBreathe 13.5s ease-in-out 0.6s infinite;
+  will-change: transform, filter;
+}
+
+.titans-visual {
+  position: relative;
+}
+
+.offer-bundle-wrap.is-revealed img {
+  animation: subtleAmbientFloat 7.5s ease-in-out 0.5s infinite;
+}
+
+/* Slow, unhurried, enveloping entrance: statue -> gold headline -> pause -> subtitle -> CTA */
+.hero-h1 span {
+  animation: cinematicZoomFade 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.3s both;
+}
+
+.hero-lead {
+  animation: gentleFadeZoom 1.9s cubic-bezier(0.22, 1, 0.36, 1) 2.7s both;
+}
+
+.hero-cta-wrap {
+  animation: gentleFadeZoom 1.7s cubic-bezier(0.22, 1, 0.36, 1) 3.6s both;
+}
+
+/* Scroll-Triggered Reveals (Unhurried cinematic dissolve + soft zoom as user scrolls) */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(10px) scale(0.975);
+  transition:
+    opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.45s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.js-motion [data-reveal="statue"] {
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  filter: brightness(0.25);
+  transition:
+    opacity 1.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 2s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal="scale"] {
+  opacity: 0;
+  transform: translateY(10px) scale(0.965);
+}
+
+.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: brightness(1);
+}
+
+.guarantee-seal-img.is-revealed {
+  animation: subtleAmbientFloat 5.5s ease-in-out 0.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-embers { display: none !important; }
+  .gold-metal,
+  .btn-gold::after,
+  .orbit-frame,
+  .hero-brand-bar,
+  .hero-artwork-wrap,
+  .hero-artwork-wrap::before,
+  .hero-artwork-wrap::after,
+  .hero-artwork-wrap img,
+  .pain-bust-wrap::before,
+  .pain-bust-wrap.is-revealed img,
+  .titans-visual::before,
+  .titans-visual::after,
+  .titans-visual.is-revealed img,
+  .offer-bundle-wrap.is-revealed img,
+  .hero-h1 span,
+  .hero-lead,
+  .hero-cta-wrap,
+  .guarantee-seal-img.is-revealed {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-impact);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 10px;
+}
+
+.section-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.48rem, 5.2vw, 2.25rem);
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.section-sub {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  margin: 0 auto;
+  max-width: 640px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.gold-rule {
+  width: 76px;
+  height: 2px;
+  margin: 18px auto 26px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+/* Sculpted Pill CTA Button with Diagonal Shimmer Sweep */
+@keyframes ctaShimmer {
+  0% { transform: translateX(-140%) skewX(-24deg); }
+  28%, 100% { transform: translateX(260%) skewX(-24deg); }
+}
+
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-impact);
+  font-size: clamp(0.92rem, 3.8vw, 1.08rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #161410;
+  background: var(--gold-cta);
+  border: 0;
+  border-radius: 999px;
+  padding: 18px 34px;
+  min-height: 58px;
+  max-width: 100%;
+  text-align: center;
+  box-shadow:
+    0 16px 42px rgba(238, 216, 141, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(140, 102, 30, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: ctaShimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 22px 52px rgba(238, 216, 141, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Orbiting Conic-Gradient Gold Border */
+@keyframes orbitGold {
+  to { --orbit-angle: 360deg; }
+}
+
+.orbit-frame {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--orbit-angle),
+    rgba(216, 180, 88, 0.2) 0deg,
+    rgba(216, 180, 88, 0.22) 250deg,
+    #fff4cc 300deg,
+    #d8b458 330deg,
+    rgba(216, 180, 88, 0.2) 360deg
+  );
+  animation: orbitGold 7s linear infinite;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.82);
+}
+
+.orbit-frame-inner {
+  background:
+    radial-gradient(130% 65% at 50% 0%, rgba(238, 216, 141, 0.085), transparent 55%),
+    linear-gradient(165deg, #131313 0%, #080808 100%);
+  border-radius: 16.5px;
+  overflow: hidden;
+}
+
+/* Obsidian Elevated Card */
+.obsidian-card {
+  background:
+    radial-gradient(130% 70% at 50% 0%, rgba(238, 216, 141, 0.075), transparent 58%),
+    linear-gradient(160deg, var(--bg-card-top) 0%, var(--bg-card-bottom) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.1),
+    0 22px 48px -18px rgba(0, 0, 0, 0.88);
+}
+
+/* ==========================================================================
+   1. HERO — Monumental Greco-Roman Opening (NO PRICE HERE)
+   ========================================================================== */
+.hero {
+  position: relative;
+  padding: 20px 0 56px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(216, 180, 88, 0.14), transparent 56%),
+    var(--bg-obsidian);
+}
+
+.hero-brand-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 88, 0.25);
+  background: rgba(20, 18, 14, 0.72);
+}
+
+.brand-seal {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-mid);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}
+
+.brand-label {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  white-space: nowrap;
+}
+
+.hero-artwork-wrap {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto -18px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.hero-artwork-wrap img {
+  width: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+
+.hero-copy-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.42rem, 5.4vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.hero-h1 span {
+  display: block;
+}
+
+.hero-lead {
+  font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+  line-height: 1.55;
+  color: #e6e3dc;
+  margin: 0 auto 28px;
+  max-width: 630px;
+}
+
+.hero-lead strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Optional VSL container (only visible when config.vslEmbedUrl is set) */
+.hero-vsl-slot {
+  display: none;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.hero-vsl-slot.is-active {
+  display: block;
+}
+
+.hero-vsl-ratio {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #050505;
+}
+
+.hero-vsl-ratio iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hero-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-micro-trust {
+  display: block;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0;
+}
+
+.inline-mail-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  color: var(--gold-primary);
+  vertical-align: -3px;
+  margin-right: 7px;
+}
+
+/* ==========================================================================
+   2. BURNISHED BRONZE QUOTE BAND + REAL AUTHORITY STRIP
+   ========================================================================== */
+.bronze-quote-band {
+  background: linear-gradient(180deg, #624323 0%, var(--bronze-band) 50%, var(--bronze-band-dark) 100%);
+  border-top: 1px solid rgba(250, 232, 171, 0.25);
+  border-bottom: 1px solid rgba(250, 232, 171, 0.2);
+  padding: 36px 0;
+  text-align: center;
+}
+
+.bronze-quote-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.02rem, 4.1vw, 1.42rem);
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 auto 10px;
+  max-width: 760px;
+}
+
+.bronze-quote-author {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffd84d;
+  text-transform: uppercase;
+}
+
+.authority-bar {
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.18);
+  padding: 26px 0;
+}
+
+.authority-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.authority-caption {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.authority-caption strong {
+  color: var(--gold-light);
+}
+
+.authority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.authority-stat {
+  padding: 12px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(216, 180, 88, 0.22);
+  background: linear-gradient(180deg, rgba(238, 216, 141, 0.06), rgba(10, 10, 10, 0.8));
+}
+
+.authority-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 4.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gold-light);
+}
+
+.authority-net {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   3. PAIN MIRROR ("POR FORA, NINGUÉM PERCEBA" + 6 DRAMATIC VISUAL CARDS)
+   ========================================================================== */
+.section-pad {
+  padding: 68px 0;
+}
+
+.pain-section {
+  background: var(--bg-obsidian);
+  border-bottom: 1px solid rgba(216, 180, 88, 0.12);
+}
+
+.pain-bust-wrap {
+  max-width: 440px;
+  margin: 0 auto -36px;
+  position: relative;
+}
+
+.pain-bust-wrap img {
+  width: 100%;
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.pain-mirror-card {
+  position: relative;
+  z-index: 2;
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.pain-mirror-card p {
+  font-size: 1rem;
+  color: #e4e0d8;
+  margin: 0 auto 14px;
+  max-width: 620px;
+}
+
+.pain-mirror-card p:last-child {
+  margin-bottom: 0;
+}
+
+.pain-mirror-card strong {
+  color: var(--gold-light);
+}
+
+.pain-grid-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 4.2vw, 1.55rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold-primary);
+  margin: 0 0 24px;
+}
+
+.pain-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pain-photo-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 180, 88, 0.24);
+  aspect-ratio: 4 / 3;
+  background: #0a0a0a;
+}
+
+.pain-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.72) contrast(1.08);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.pain-photo-card:hover img {
+  transform: scale(1.04);
+  filter: brightness(0.84) contrast(1.1);
+}
+
+.pain-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.1) 25%, rgba(5, 5, 5, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.pain-photo-overlay h3 {
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 3.2vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 3px;
+  line-height: 1.2;
+}
+
+.pain-photo-overlay p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #d4cfc6;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   4. ANTI-COACH MECHANISM + THE 3 STOIC TITANS
+   ========================================================================== */
+.mechanism-section {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(216, 180, 88, 0.09), transparent 55%),
+    #060606;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.mechanism-box {
+  padding: 34px 24px;
+  margin-bottom: 42px;
+}
+
+.mechanism-box p {
+  font-size: 1.01rem;
+  color: #e4e0d8;
+  margin: 0 0 16px;
+}
+
+.mechanism-box strong {
+  color: #ffffff;
+}
+
+.honest-bar {
+  background: rgba(216, 180, 88, 0.08);
+  border-left: 3px solid var(--gold-mid);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 18px;
+  margin: 22px 0;
+  font-size: 0.98rem;
+  color: var(--gold-light);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.96rem;
+  color: #f0ede6;
+}
+
+.check-list svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.titans-visual {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  margin: 0 auto 24px;
+  background: #080808;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.titans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.titan-card {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 180, 88, 0.24);
+  background: linear-gradient(180deg, #121212 0%, #090909 100%);
+}
+
+.titan-role {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-bottom: 5px;
+}
+
+.titan-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--gold-light);
+  margin: 0 0 6px;
+}
+
+.titan-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. EDITORIAL TRAINING PLAQUE ("O QUE VOCÊ VAI TREINAR NA PRÁTICA")
+   ========================================================================== */
+.pillars-section {
+  background: var(--bg-obsidian);
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.pillars-plaque {
+  overflow: hidden;
+}
+
+.pillar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.pillar-row:last-child {
+  border-bottom: 0;
+}
+
+.pillar-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold-strong);
+  background: radial-gradient(circle, rgba(238, 216, 141, 0.16), rgba(10, 10, 10, 0.9));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--gold-light);
+}
+
+.pillar-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pillar-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin: 0 0 5px;
+  letter-spacing: 0.02em;
+}
+
+.pillar-row p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   6. INSIDE THE MANUAL (INTERACTIVE REAL PAGES + CHAPTER INDEX)
+   ========================================================================== */
+.inside-section {
+  background: #060606;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0 18px;
+}
+
+.preview-tab {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 88, 0.28);
+  background: #111111;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.preview-tab:hover {
+  border-color: var(--gold-primary);
+  color: #ffffff;
+}
+
+.preview-tab.is-active {
+  background: var(--gold-cta);
+  color: #161410;
+  border-color: var(--gold-light);
+}
+
+.manuscript-card {
+  background:
+    radial-gradient(110% 60% at 50% 0%, rgba(216, 180, 88, 0.08), transparent 60%),
+    #141518;
+  border: 1px solid var(--border-gold-strong);
+  border-radius: 16px;
+  padding: 26px 20px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.78);
+}
+
+.manuscript-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(238, 216, 141, 0.14);
+}
+
+.manuscript-meta span:last-child {
+  color: var(--text-soft);
+}
+
+.manuscript-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.2vw, 1.72rem);
+  color: var(--gold-light);
+  margin: 0 0 14px;
+  line-height: 1.25;
+}
+
+.manuscript-quote {
+  border-left: 2px solid var(--gold-mid);
+  padding: 6px 0 6px 14px;
+  margin: 0 0 18px;
+  font-style: italic;
+  color: #ebe2d0;
+  font-size: 0.98rem;
+}
+
+.ms-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.ms-box-gold {
+  background: rgba(168, 122, 46, 0.18);
+  border: 1px solid rgba(216, 180, 88, 0.42);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.ms-box-dark {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.ms-box-gold h4,
+.ms-box-dark h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin: 0 0 8px;
+}
+
+.ms-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.89rem;
+  color: #e6e2da;
+}
+
+.ms-list li {
+  margin-bottom: 5px;
+}
+
+.ms-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.ms-step {
+  background: rgba(8, 8, 8, 0.72);
+  border: 1px solid rgba(216, 180, 88, 0.22);
+  border-top: 2px solid var(--gold-mid);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.ms-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold-cta);
+  color: #161410;
+  font-family: var(--font-impact);
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.ms-step h4 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--gold-light);
+  margin: 0 0 6px;
+}
+
+.ms-step p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+.ms-callout {
+  background: rgba(216, 180, 88, 0.1);
+  border: 1px solid rgba(216, 180, 88, 0.32);
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 0.9rem;
+  color: #f3e8ce;
+  margin-top: 14px;
+}
+
+.preview-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.preview-nav-btn {
+  background: #121212;
+  border: 1px solid rgba(216, 180, 88, 0.3);
+  color: var(--gold-light);
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.preview-nav-btn:hover {
+  background: rgba(216, 180, 88, 0.14);
+}
+
+.preview-counter {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* Chapter Accordions */
+.chapters-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4vw, 1.55rem);
+  text-transform: uppercase;
+  text-align: center;
+  margin: 46px 0 18px;
+}
+
+.chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chapter-item {
+  border: 1px solid rgba(216, 180, 88, 0.22);
+  border-radius: 12px;
+  background: #101010;
+  overflow: hidden;
+}
+
+.chapter-item.is-open {
+  border-color: var(--border-gold-strong);
+}
+
+.chapter-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--text-main);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+}
+
+.chapter-meta {
+  display: block;
+  font-family: var(--font-impact);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-bottom: 3px;
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.28;
+}
+
+.chapter-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 88, 0.32);
+  display: grid;
+  place-items: center;
+  color: var(--gold-primary);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.chapter-item.is-open .chapter-plus {
+  transform: rotate(45deg);
+  background: rgba(216, 180, 88, 0.15);
+}
+
+.chapter-body {
+  display: none;
+  padding: 0 18px 18px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(216, 180, 88, 0.08);
+  padding-top: 12px;
+}
+
+.chapter-item.is-open .chapter-body {
+  display: block;
+}
+
+/* ==========================================================================
+   7. QUALIFICATION SPLIT ("PARA QUEM É" vs "PARA QUEM NÃO É")
+   ========================================================================== */
+.qualify-section {
+  background: var(--bg-obsidian);
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.qualify-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.qualify-card {
+  border-radius: 14px;
+  padding: 24px 20px;
+}
+
+.qualify-yes {
+  background: linear-gradient(160deg, rgba(22, 163, 74, 0.11) 0%, #0b0e0c 100%);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.qualify-no {
+  background: linear-gradient(160deg, rgba(239, 68, 68, 0.1) 0%, #0e0a0a 100%);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+}
+
+.qualify-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  letter-spacing: 0.04em;
+}
+
+.qualify-yes h3 {
+  color: var(--green-accent);
+}
+
+.qualify-no h3 {
+  color: var(--red-accent);
+}
+
+.qualify-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.qualify-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.93rem;
+  color: #e8e4dc;
+}
+
+.qualify-yes li span:first-child {
+  color: var(--green-accent);
+  font-weight: 800;
+}
+
+.qualify-no li span:first-child {
+  color: var(--red-accent);
+  font-weight: 800;
+}
+
+/* Future Pacing & Author Bridge */
+.future-section {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(216, 180, 88, 0.08), transparent 60%),
+    #060606;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.future-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 26px 0 28px;
+}
+
+.future-item {
+  padding: 20px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 180, 88, 0.24);
+  background: linear-gradient(160deg, #131313 0%, #090909 100%);
+}
+
+.future-item h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.future-item p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--text-muted);
+}
+
+.author-bridge {
+  padding: 24px 22px;
+  border-left: 3px solid var(--gold-mid);
+  background: rgba(216, 180, 88, 0.06);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 28px;
+}
+
+.author-bridge p {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: #e9e4da;
+}
+
+.author-bridge p:last-child {
+  margin-bottom: 0;
+}
+
+.author-bridge-sig {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-top: 8px;
+}
+
+.price-anchor-copy {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0 auto 14px;
+  max-width: 460px;
+  line-height: 1.5;
+}
+
+@media (min-width: 720px) {
+  .future-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   8. OFFER & FIRST PRICE REVEAL (#oferta — Orbiting Gold Card)
+   ========================================================================== */
+.offer-section {
+  background:
+    radial-gradient(circle at 50% 15%, rgba(216, 180, 88, 0.14), transparent 55%),
+    #050505;
+  padding: 76px 0;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.16);
+}
+
+.offer-inner {
+  padding: 32px 20px 34px;
+  text-align: center;
+}
+
+.offer-green-pill {
+  display: inline-block;
+  background: var(--green-badge);
+  color: #ffffff;
+  font-family: var(--font-impact);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+}
+
+.offer-bundle-wrap {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto 24px;
+}
+
+.offer-bundle-wrap::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -10px;
+  height: 26px;
+  background: radial-gradient(ellipse at center, rgba(238, 216, 141, 0.36), transparent 72%);
+  pointer-events: none;
+}
+
+.offer-bundle-wrap img {
+  border-radius: 12px;
+  border: 1px solid rgba(216, 180, 88, 0.2);
+}
+
+.offer-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 4.6vw, 1.85rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  margin: 0 0 8px;
+}
+
+.offer-subtitle {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin: 0 auto 22px;
+  max-width: 520px;
+}
+
+.offer-deliverables {
+  list-style: none;
+  padding: 18px 16px;
+  margin: 0 auto 26px;
+  max-width: 560px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(216, 180, 88, 0.2);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.offer-deliverables li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: #efeae0;
+}
+
+.offer-deliverables svg {
+  width: 18px;
+  height: 18px;
+  color: var(--green-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.price-reveal-box {
+  margin: 0 auto 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(216, 180, 88, 0.2);
+  max-width: 500px;
+  scroll-margin-top: 40px;
+}
+
+.price-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 6px;
+}
+
+.price-hero {
+  font-family: var(--font-impact);
+  font-weight: 900;
+  font-size: clamp(2.85rem, 12vw, 3.85rem);
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin: 6px 0;
+}
+
+.price-hero span {
+  font-size: 0.42em;
+  font-weight: 700;
+  color: var(--gold-primary);
+  vertical-align: middle;
+  margin-left: 6px;
+  letter-spacing: 0.02em;
+}
+
+.price-installments {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  margin: 8px 0 4px;
+}
+
+.price-installments strong {
+  color: var(--gold-light);
+}
+
+.price-micro {
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  margin: 0;
+}
+
+.offer-cta-box {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.payment-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.payment-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #dcd6ca;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(216, 180, 88, 0.2);
+}
+
+/* ==========================================================================
+   9. GUARANTEE (FORGED 7 SEAL) & 10. 4-STEP GLOWING ACCESS TIMELINE
+   ========================================================================== */
+.guarantee-section {
+  background: var(--bg-obsidian);
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.guarantee-card {
+  padding: 34px 22px;
+  text-align: center;
+  margin-bottom: 58px;
+}
+
+.guarantee-seal-img {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.guarantee-card p {
+  color: var(--text-muted);
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 0.98rem;
+}
+
+/* 4-Step Vertical Gold Timeline */
+.timeline {
+  position: relative;
+  max-width: 560px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold-primary), rgba(216, 180, 88, 0.15));
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 18px 18px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 180, 88, 0.22);
+  background: linear-gradient(160deg, #131313 0%, #090909 100%);
+}
+
+.timeline-badge {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold-cta);
+  color: #161410;
+  font-family: var(--font-impact);
+  font-size: 0.82rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(238, 216, 141, 0.4);
+}
+
+.timeline-step h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold-primary);
+  margin: 0 0 4px;
+}
+
+.timeline-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   11. WARM PARCHMENT FAQ ACCORDIONS (Intentional Visual Contrast Break)
+   ========================================================================== */
+.faq-section {
+  background: #060606;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.14);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.faq-item {
+  background: var(--parchment-bg);
+  color: var(--parchment-ink);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 180, 88, 0.38);
+  transition: background-color 0.2s ease;
+}
+
+.faq-item.is-open {
+  background: var(--parchment-open);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 17px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  color: var(--parchment-ink);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.faq-chevron {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(23, 19, 12, 0.1);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  transition: transform 0.2s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(45deg);
+}
+
+.faq-body {
+  display: none;
+  padding: 0 18px 18px;
+  font-size: 0.92rem;
+  color: #272014;
+  line-height: 1.55;
+}
+
+.faq-item.is-open .faq-body {
+  display: block;
+}
+
+/* ==========================================================================
+   12. FINAL SENECA CLOSING & FOOTER
+   ========================================================================== */
+.closing-section {
+  padding: 72px 0 80px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(216, 180, 88, 0.14), transparent 58%),
+    var(--bg-obsidian);
+}
+
+.closing-quote {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 5.2vw, 2.35rem);
+  line-height: 1.25;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.closing-author {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold-mid);
+  margin-bottom: 20px;
+}
+
+.closing-text {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.site-footer {
+  background: #040404;
+  border-top: 1px solid rgba(216, 180, 88, 0.16);
+  padding: 36px 0 92px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 22px;
+  margin: 18px 0 20px;
+}
+
+.footer-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.footer-link:hover {
+  color: var(--gold-light);
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  max-width: 620px;
+  margin: 6px auto;
+}
+
+/* Smart Sticky Mobile/Scroll Dock (NO PRICE SHOWN — directs to #oferta) */
+.sticky-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-gold-strong);
+  padding: 10px 14px;
+  transform: translateY(115%);
+  transition: transform 0.25s ease;
+}
+
+.sticky-dock.is-visible {
+  transform: translateY(0);
+}
+
+.sticky-dock-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sticky-dock-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sticky-dock-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.sticky-dock-sub {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sticky-dock-btn {
+  padding: 11px 18px;
+  min-height: 44px;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-card {
+  background: #111111;
+  border: 1px solid var(--border-gold-strong);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(216, 180, 88, 0.2);
+}
+
+.modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--gold-light);
+  margin: 0;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 88, 0.3);
+  background: transparent;
+  color: var(--gold-light);
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.modal-body h4 {
+  color: var(--gold-light);
+  margin: 16px 0 6px;
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (min-width: 640px) {
+  .pain-photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .check-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ms-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qualify-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offer-inner {
+    padding: 42px 38px 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn-gold {
+    padding: 16px 20px;
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+  }
+
+  .sticky-dock-btn {
+    padding: 10px 14px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (min-width: 820px) {
+  .hero {
+    padding: 18px 0 56px;
+  }
+
+  .hero-artwork-wrap {
+    max-width: 620px;
+    max-height: 350px;
+    margin-bottom: -24px;
+  }
+
+  .hero-artwork-wrap img {
+    max-height: 350px;
+    object-position: center 20%;
+  }
+
+  .authority-flex {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .authority-grid {
+    max-width: 460px;
+  }
+
+  .titans-grid,
+  .ms-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pillar-row {
+    padding: 24px 30px;
+  }
+
+  .site-footer {
+    padding-bottom: 58px;
+  }
+}
